@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'">
+<title>Tidebell · The Last Shoal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<header class="mast">
+  <div class="seal" aria-hidden="true">◈</div><div class="wordmark"><strong>TIDEBELL</strong><span>THE LAST SHOAL</span></div>
+  <div class="strap"><i></i> A SURVIVAL FIELD RECORD <i></i></div>
+  <div class="header-tools"><button id="sound" aria-label="Toggle sound" aria-pressed="false">◖)) <span>SOUND</span></button><button id="pause" aria-label="Pause or resume">Ⅱ <span>PAUSE</span></button></div>
+</header>
+<main>
+<section class="world-panel" id="world" aria-label="Playable island">
+<canvas id="sea" width="1120" height="770" aria-label="Tidebell island map"></canvas>
+<div class="hud">
+  <div class="meter"><label><span class="hp-icon">♥</span> HEALTH <b id="health">100</b></label><progress id="hpBar" max="100" value="100"></progress></div>
+  <div class="meter"><label><span class="food-icon">◈</span> HUNGER <b id="hunger">100</b></label><progress id="foodBar" max="100" value="100"></progress></div>
+</div>
+<div class="phase"><div class="phase-icon" id="phaseIcon">☀</div><div><span id="day">DAY 01</span><strong id="phase">LOW TIDE</strong></div><div id="clock">00:34</div><progress aria-label="Cycle progress" id="dayBar" max="100" value="0"></progress></div>
+<div id="callout" class="callout" hidden></div>
+<div id="pulse" class="pulse" hidden></div>
+<div class="inventory" aria-label="Backpack">
+  <div class="inv-head">FIELD KIT</div>
+  <div class="slot"><span class="icon reed"></span><div><small>REED</small><b id="reed">0</b></div></div>
+  <div class="slot"><span class="icon flint"></span><div><small>FLINT</small><b id="flint">0</b></div></div>
+  <div class="slot"><span class="icon fruit"></span><div><small>PLUM</small><b id="fruit">0</b></div><kbd>F</kbd></div>
+  <div class="slot"><span class="icon glass"></span><div><small>GLASS</small><b id="glass">0</b></div></div>
+</div>
+<div id="veil" class="veil">
+ <div class="interstitial">
+   <div class="super" id="veilKicker">FIELD STATION 07 / SOS</div><h1 id="veilTitle">Tidebell</h1>
+   <p id="veilText">The route home went under. Raise a flame, gather stormglass and ring the Tidebell. If it keeps singing through the surge, a rescue boat will hear.</p>
+   <div class="quick"><span><kbd>WASD</kbd> Move</span><span><kbd>E</kbd> Gather</span><span><kbd>Click</kbd> Swing / build</span><span><kbd>F</kbd> Eat</span></div>
+   <button id="start">ENTER THE SHOAL <span>→</span></button>
+   <button id="restart" hidden>START A NEW RUN</button>
+ </div>
+</div>
+</section>
+<aside>
+<section class="mission"><div class="eyebrow">01 / RESCUE PROTOCOL</div><h2>Ring the<br>Tidebell.</h2><p id="objective">Raise a Wickfire to make a refuge. Find stormglass at the shoreline caches.</p><div class="steps"><div id="stepFire"><i>01</i><span>Raise a Wickfire</span></div><div id="stepBell"><i>02</i><span>Assemble the Tidebell</span></div><div id="stepSurge"><i>03</i><span>Hold through the surge</span></div></div><div id="charge" hidden><progress aria-label="Signal progress" max="30" value="0" id="signal"></progress><span id="signalTxt"></span></div><div id="integrity" hidden></div></section>
+<section class="craft"><div class="eyebrow">02 / WORKBENCH <span>CLICK RECIPE</span></div>
+<button class="recipe" data-build="fire"><i class="fire-glyph">♨</i><span><b>Wickfire</b><small>Light repels skitters</small></span><em>2R · 1F</em><kbd>1</kbd></button>
+<button class="recipe" data-build="wall"><i class="wall-glyph">▤</i><span><b>Reed screen</b><small>Intercepts attacks</small></span><em>2R</em><kbd>2</kbd></button>
+<button class="recipe" data-build="bell"><i class="bell-glyph">♢</i><span><b>Tidebell</b><small>Calls rescue at night</small></span><em>2R · 2F · 2G</em><kbd>3</kbd></button>
+</section>
+<section class="log"><div class="eyebrow">03 / WATCH LOG <span>LIVE</span></div><div class="tally"><span id="gatherTally">0 GATHERED</span><span id="buildTally">0 BUILT</span></div><ol id="log" aria-live="polite"></ol></section>
+</aside>
+</main>
+<footer><div><kbd>WASD</kbd> Move <kbd>E</kbd> Gather / fuel <kbd>CLICK</kbd> Swing / place <kbd>F</kbd> Eat <kbd>SHIFT</kbd> Sprint</div><span><i></i> OFFLINE FIELD EDITION / 001</span></footer>
+</div>
+<script defer src="art.js"></script><script defer src="game.js"></script>
+</body></html>
